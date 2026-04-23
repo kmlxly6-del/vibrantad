@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "vibrantad-redesign",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-04-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "CMS_STORAGE_DRIVER": "local",
+    "CMS_MEDIA_DRIVER": "local"
+  }
+
+  // Enable these when your real Cloudflare resources are ready.
+  // Also change the vars above for production, for example:
+  // "vars": {
+  //   "CMS_STORAGE_DRIVER": "d1",
+  //   "CMS_MEDIA_DRIVER": "r2"
+  // },
+  //
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "vibrantad-cms",
+  //     "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+  //   }
+  // ],
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MEDIA_BUCKET",
+  //     "bucket_name": "vibrantad-media"
+  //   }
+  // ]
+}

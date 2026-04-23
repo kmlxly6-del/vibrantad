@@ -1,0 +1,7 @@
+NEXTJS_ENV=development
+CMS_STORAGE_DRIVER=local
+CMS_MEDIA_DRIVER=local
+
+# Production-like examples once bindings are ready:
+# CMS_STORAGE_DRIVER=d1
+# CMS_MEDIA_DRIVER=r2

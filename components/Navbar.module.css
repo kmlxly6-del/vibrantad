@@ -1,0 +1,199 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.5rem 0;
+  transition:
+    top 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    left 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    right 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    border-radius 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    border 0.5s ease,
+    box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Floating compact centered pill on scroll */
+.scrolled {
+  top: 1.25rem;
+  left: calc(50% - 400px);
+  right: calc(50% - 400px);
+  padding: 0.75rem 2rem;
+  border-radius: 100px;
+  background: linear-gradient(
+    135deg,
+    rgba(20, 15, 52, 0.75) 0%,
+    rgba(13, 11, 32, 0.82) 100%
+  );
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: none;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Full width container at top, remove padding inside pill */
+.scrolled :global(.container) {
+  padding: 0;
+  max-width: none;
+}
+
+/* Compress nav link gaps when compact but not too tight */
+.scrolled .links { gap: 2rem; }
+
+/* Hide outline button when compact */
+.scrolled .cta :global(.btn-outline) { display: none; }
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+.logoMark {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #fadfd2 0%, #debeef 50%, #9b8fc0 100%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.logoMark svg { width: 20px; height: 20px; }
+.logoText {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+.logoText span {
+  background: linear-gradient(135deg, #fadfd2 0%, #debeef 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Nav links */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+  transition: gap 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.link {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--transition);
+  position: relative;
+  padding-bottom: 2px;
+  white-space: nowrap;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transition: width var(--transition);
+}
+.link:hover,
+.active { color: var(--white); }
+.link:hover::after,
+.active::after { width: 100%; }
+
+/* CTA group */
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.cta :global(.btn-outline) {
+  transition: display 0.3s, opacity 0.3s;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* Mobile menu */
+.mobileMenu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 999;
+  padding: 2rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+.mobileMenu.open { display: flex; }
+.closeBtn {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+.mobileLinks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+.mobileLinks a {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--white);
+  transition: color var(--transition);
+}
+.mobileLinks a:hover { color: var(--accent); }
+
+@media (max-width: 768px) {
+  .links { display: none; }
+  .cta :global(.btn-outline) { display: none; }
+  .cta :global(.btn-primary) { display: none; }
+  .hamburger { display: flex; }
+  .scrolled {
+    left: 1rem;
+    right: 1rem;
+    border-radius: 20px;
+  }
+}
